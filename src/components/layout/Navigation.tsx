@@ -4,8 +4,6 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { LogoFull } from '@/components/ui/Logo'
-import DecryptedText from '@/components/reactbits/DecryptedText'
-
 const navLinks = [
   { href: '/#services', label: 'Services' },
   { href: '/#industries', label: 'Industries' },
@@ -49,12 +47,7 @@ export default function Navigation() {
                 href={link.href}
                 className="text-base font-bold text-muted hover:text-foreground transition-colors duration-200"
               >
-                <DecryptedText
-                  text={link.label}
-                  speed={30}
-                  maxIterations={8}
-                  animateOn="hover"
-                />
+                {link.label}
               </Link>
             ))}
           </div>

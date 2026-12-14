@@ -17,7 +17,7 @@ export const SERVICES = [
     title: 'AI Agent Development',
     description: 'Custom AI agents that automate workflows, qualify leads, and drive revenue 24/7.',
     icon: 'Bot' as const,
-    features: ['Custom Agent Builds', 'Multi-Agent Systems', 'OpenClaw Integration', 'Agent-as-a-Service'],
+    features: ['Custom Agent Builds', 'Multi-Agent Systems', 'Agent + HITL', 'Agent-as-a-Service'],
   },
   {
     title: 'Process Automation',
@@ -30,6 +30,13 @@ export const SERVICES = [
     description: 'Equip your teams with AI skills and frameworks for sustainable adoption.',
     icon: 'GraduationCap' as const,
     features: ['Team Training Programs', 'AI Literacy Workshops', 'Change Management', 'Continuous Learning'],
+  },
+  {
+    title: 'GPU-to-TPU Porting & Optimization',
+    description: 'Move demanding inference and training workloads from GPU to TPU. More throughput, without giving up the results your model needs to deliver. Delivered by Luxit Technologies.',
+    icon: 'Cpu' as const,
+    features: ['Workload Porting', 'Inference Throughput Tuning', 'Training Pipeline Optimization', 'Output Quality Validation'],
+    href: 'https://luxit.io/services/gpu-to-tpu',
   },
 ] as const
 

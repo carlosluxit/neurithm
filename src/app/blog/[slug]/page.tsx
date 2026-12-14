@@ -24,10 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {}
 
   return {
-    title: `${post.title} — Neurithm`,
+    title: { absolute: `${post.title} | Neurithm` },
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: post.title,
+      url: `/blog/${post.slug}`,
+      siteName: 'Neurithm',
+      title: { absolute: `${post.title} | Neurithm` },
       description: post.excerpt,
       type: 'article',
       publishedTime: post.date,

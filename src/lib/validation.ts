@@ -19,7 +19,7 @@ const ALLOWED_COMPANY_SIZES = [
   '1-10', '11-50', '51-200', '201-500', '501-1000', '1000+', '',
 ] as const
 const ALLOWED_WHITEPAPER_IDS = ['state-of-ai-2026', 'agent-architecture', 'ai-governance'] as const
-const ALLOWED_EMAIL_TEMPLATES = ['assessment', 'calculator', 'whitepaper', 'contact'] as const
+const ALLOWED_EMAIL_TEMPLATES = ['assessment', 'calculator', 'whitepaper', 'contact', 'outreach'] as const
 
 interface ValidationResult<T> {
   valid: boolean
@@ -74,6 +74,7 @@ export function validateLeadInput(body: Record<string, unknown>): ValidationResu
   }
 
   const score = typeof body.score === 'number' ? body.score : undefined
+
 
   return {
     valid: errors.length === 0,

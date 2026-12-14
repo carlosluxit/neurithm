@@ -43,6 +43,15 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/services/gpu-to-tpu',
+        destination: 'https://luxit.io/services/gpu-to-tpu',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {

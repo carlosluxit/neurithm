@@ -16,7 +16,9 @@ export const metadata: Metadata = {
   title: 'About Neurithm — The Team Behind the Transformation',
   description:
     'Neurithm empowers enterprises to harness AI strategically. Learn about our mission, values, and the 4-phase methodology that drives lasting transformation.',
+  alternates: { canonical: '/about' },
   openGraph: {
+    url: '/about',
     title: 'About Neurithm — The Team Behind the Transformation',
     description:
       'Founded on the belief that AI transformation should be synchronized to each organization\'s unique ambition and pace.',

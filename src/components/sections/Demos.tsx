@@ -1,13 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import {
   MessageSquare,
   BarChart3,
   FileText,
   Bot,
   Sparkles,
-  Send,
   CheckCircle2,
   ArrowRight,
   Zap,
@@ -27,35 +26,35 @@ const demos = [
   {
     id: 'voice',
     title: 'Voice Agents',
-    description: 'AI-powered phone agents for sales, support, and scheduling.',
+    description: 'Autonomous phone agents that book meetings, confirm appointments, and close deals 24/7.',
     icon: Phone,
     color: 'from-accent/20 to-accent-light/20',
   },
   {
     id: 'chatbot',
     title: 'AI Support Agent',
-    description: 'Real-time customer query handling with human-like understanding.',
+    description: 'Resolves 80% of customer queries instantly — escalates the rest with full context.',
     icon: MessageSquare,
     color: 'from-accent/15 to-indigo-500/15',
   },
   {
     id: 'analytics',
     title: 'Smart Analytics',
-    description: 'Transform raw data into actionable insights in seconds.',
+    description: 'Surfaces revenue opportunities and cost leaks your team would take weeks to find.',
     icon: BarChart3,
     color: 'from-purple-500/20 to-accent/20',
   },
   {
     id: 'content',
     title: 'Content Engine',
-    description: 'On-brand content across channels with AI that knows your voice.',
+    description: 'Generates on-brand LinkedIn posts, email campaigns, and blog drafts in seconds.',
     icon: FileText,
     color: 'from-indigo-500/15 to-accent/15',
   },
   {
     id: 'workflow',
     title: 'Workflow Automation',
-    description: 'End-to-end process automation with intelligent decision routing.',
+    description: 'Documents arrive, get classified, extracted, routed, and processed — no human needed.',
     icon: Zap,
     color: 'from-accent/20 to-purple-500/20',
   },
@@ -186,15 +185,42 @@ export default function Demos() {
     return () => clearTimeout(timer)
   }, [activeDemo, voiceStep, callActive, currentScenario])
 
-  const advanceChat = () => {
-    if (chatStep < chatMessages.length - 1 && !isTyping) {
+  const transcriptRef = useRef<HTMLDivElement>(null)
+  const scrollTranscript = useCallback(() => {
+    if (transcriptRef.current) {
+      transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight
+    }
+  }, [])
+
+  // Auto-scroll transcript when voice step changes
+  useEffect(() => {
+    scrollTranscript()
+  }, [voiceStep, scrollTranscript])
+
+  // Auto-advance chat messages
+  useEffect(() => {
+    if (activeDemo !== 'chatbot') return
+    if (chatStep >= chatMessages.length - 1) return
+    if (isTyping) return
+
+    const delay = chatMessages[chatStep].role === 'user' ? 2000 : 2500
+    const timer = setTimeout(() => {
       setIsTyping(true)
       setTimeout(() => {
         setChatStep(prev => prev + 1)
         setIsTyping(false)
       }, 800)
+    }, delay)
+    return () => clearTimeout(timer)
+  }, [activeDemo, chatStep, isTyping])
+
+  // Reset chat when switching to chatbot demo
+  useEffect(() => {
+    if (activeDemo === 'chatbot') {
+      setChatStep(0)
+      setIsTyping(false)
     }
-  }
+  }, [activeDemo])
 
   return (
     <section id="demos" className="section-spacing relative">
@@ -344,7 +370,7 @@ export default function Demos() {
                   {/* Live transcript */}
                   <div
                     className="space-y-3 flex-1 overflow-y-auto mb-5 min-h-0 scroll-smooth"
-                    ref={(el) => { if (el) el.scrollTop = el.scrollHeight }}
+                    ref={transcriptRef}
                   >
                     {currentScenario.transcript.slice(0, voiceStep + 1).map((line, i) => (
                       <div
@@ -451,20 +477,9 @@ export default function Demos() {
                   </div>
                   <div className="mt-6 flex gap-3">
                     <div className="flex-1 flex items-center gap-3 bg-surface rounded-xl px-4 py-3 border border-border">
-                      <input
-                        type="text"
-                        placeholder="Try asking something..."
-                        className="flex-1 bg-transparent text-sm outline-none border-none p-0"
-                        readOnly
-                      />
+                      <Bot className="w-4 h-4 text-accent-light flex-shrink-0" />
+                      <span className="text-sm text-muted">AI agent is handling this conversation...</span>
                     </div>
-                    <button
-                      onClick={advanceChat}
-                      className="btn-primary py-3 px-4 rounded-xl"
-                      disabled={chatStep >= chatMessages.length - 1 || isTyping}
-                    >
-                      <Send className="w-4 h-4" />
-                    </button>
                   </div>
                 </div>
               )}

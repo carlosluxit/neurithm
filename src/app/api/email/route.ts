@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
-import { supabase } from '@/lib/supabase'
+import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { validateEmailInput } from '@/lib/validation'
+import { outreachEmail } from '@/lib/email-templates/outreach'
 
 function getResendClient() {
   const key = process.env.RESEND_API_KEY
@@ -259,6 +260,22 @@ const emailTemplates = {
     }
   },
 
+  outreach: (_name: string, _score?: number, data?: Record<string, unknown>) => {
+    const d = data as Record<string, string> || {}
+    const html = outreachEmail({
+      firstName: d.firstName || 'there',
+      companyName: d.companyName || 'your company',
+      area: d.area || 'your area',
+      previewUrl: d.previewUrl || 'https://neurithm.dev',
+      previewImageUrl: d.previewImageUrl || undefined,
+      senderName: d.senderName || 'Cecilia',
+    })
+    return {
+      subject: d.subject || `Quick idea for ${d.companyName || 'your'} website`,
+      html,
+    }
+  },
+
   contact: (name: string, _score?: number, _data?: unknown) => ({
     subject: `Thank you for reaching out — Neurithm`,
     html: baseLayout(`
@@ -305,7 +322,7 @@ export async function POST(request: Request) {
     const template = templateFn(name, score, calculator_data || assessment_data)
 
     const { data, error } = await resend.emails.send({
-      from: 'Neurithm <onboarding@resend.dev>',
+      from: 'Neurithm <hello@neurithm.dev>',
       to: [to],
       subject: template.subject,
       html: template.html,

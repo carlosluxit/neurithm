@@ -1,0 +1,20 @@
+# Neurithm
+
+> Neurithm is an AI transformation agency. It provides AI strategy consulting, custom AI agent development, process automation, and team training.
+
+## Services
+
+- [GPU-to-TPU Workload Porting & Optimization](https://luxit.io/services/gpu-to-tpu): Delivered by Luxit Technologies, Neurithm's infrastructure engineering partner.
+- [AI Transformation Services](https://neurithm.dev/#services): AI strategy and consulting, AI agent development, process automation, and training and enablement.
+
+## Tools
+
+- [AI Readiness Assessment](https://neurithm.dev/assessment): Free assessment that scores an organization's readiness for AI.
+- [ROI Calculator](https://neurithm.dev/calculator): Estimates the return on an AI automation investment.
+
+## Company
+
+- [About](https://neurithm.dev/about): Mission, values, and the four-phase methodology (Discovery, Strategy, Implementation, Scaling).
+- [Case Studies](https://neurithm.dev/case-studies)
+- [Insights](https://neurithm.dev/blog)
+- [Contact](https://neurithm.dev/contact): hello@neurithm.dev

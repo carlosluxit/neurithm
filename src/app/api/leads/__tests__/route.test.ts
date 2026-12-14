@@ -11,15 +11,17 @@ vi.mock('@/lib/supabase', () => {
   const fromFn = vi.fn(() => ({
     insert: insertFn,
   }))
+  const client = { from: fromFn }
   return {
-    supabase: { from: fromFn },
+    supabase: client,
+    supabaseAdmin: client,
     __mockFrom: fromFn,
     __mockInsert: insertFn,
   }
 })
 
 import { POST } from '../route'
-import { supabase } from '@/lib/supabase'
+import { supabaseAdmin as supabase } from '@/lib/supabase'
 
 function makeRequest(body: Record<string, unknown>) {
   return new Request('http://localhost/api/leads', {

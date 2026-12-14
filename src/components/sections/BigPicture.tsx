@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 
 const pillars = [
   'AI Strategy & Consulting',
@@ -19,10 +19,10 @@ export default function BigPicture() {
           We don&apos;t just implement AI — we synchronize it to your
           ambition, your pace, and your competitive edge.
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-14">
           {pillars.map((pillar) => (
             <div key={pillar} className="flex items-center gap-3">
-              <Sparkles className="w-5 h-5 text-accent-dark shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-accent-dark shrink-0" />
               <span className="text-lg sm:text-xl font-semibold">{pillar}</span>
             </div>
           ))}

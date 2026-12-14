@@ -399,6 +399,47 @@ select:focus {
   animation: slide-up 0.8s ease-out forwards;
 }
 
+/* Voice demo waveform */
+.waveform-bar {
+  animation: waveform-pulse 1.2s ease-in-out infinite alternate !important;
+  transform-origin: center !important;
+}
+
+.waveform-bar:nth-child(odd) {
+  animation-duration: 0.9s !important;
+}
+
+.waveform-bar:nth-child(3n) {
+  animation-duration: 1.5s !important;
+  animation-delay: 0.15s !important;
+}
+
+.waveform-bar:nth-child(5n) {
+  animation-duration: 1.1s !important;
+  animation-delay: 0.3s !important;
+}
+
+.waveform-muted .waveform-bar {
+  animation-play-state: paused !important;
+  opacity: 0.3 !important;
+}
+
+@keyframes waveform-pulse {
+  0% { transform: scaleY(0.3); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.4); opacity: 0.6; }
+}
+
+/* Transcript fade in */
+.animate-transcript-in {
+  animation: transcript-in 0.4s ease-out forwards !important;
+}
+
+@keyframes transcript-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Star Border */
 .star-border-container {
   display: inline-block;

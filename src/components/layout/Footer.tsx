@@ -9,6 +9,7 @@ const footerLinks = {
     { label: 'AI Agent Development', href: '#services' },
     { label: 'Process Automation', href: '#services' },
     { label: 'Training & Enablement', href: '#services' },
+    { label: 'GPU-to-TPU Porting', href: 'https://luxit.io/services/gpu-to-tpu' },
   ],
   resources: [
     { label: 'AI Readiness Assessment', href: '/assessment' },
@@ -19,8 +20,8 @@ const footerLinks = {
   company: [
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Privacy Policy', href: '#' },
+    { label: 'Terms of Service', href: '#' },
   ],
 }
 

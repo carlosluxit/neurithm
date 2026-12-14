@@ -17,7 +17,7 @@ import {
 
 const industries = [
   'Healthcare',
-  'Finance',
+  'Financial Services',
   'Real Estate',
   'E-Commerce',
   'Legal',
@@ -28,13 +28,12 @@ const industries = [
 ]
 
 const companySizes = [
-  '1-10 employees',
-  '11-50 employees',
-  '51-200 employees',
-  '201-1,000 employees',
-  '1,001-5,000 employees',
-  '5,001-10,000 employees',
-  '10,000+ employees',
+  { value: '1-10', label: '1-10 employees' },
+  { value: '11-50', label: '11-50 employees' },
+  { value: '51-200', label: '51-200 employees' },
+  { value: '201-500', label: '201-500 employees' },
+  { value: '501-1000', label: '501-1,000 employees' },
+  { value: '1000+', label: '1,000+ employees' },
 ]
 
 const faqs = [
@@ -292,8 +291,8 @@ export default function ContactPage() {
                       >
                         <option value="">Select company size</option>
                         {companySizes.map((size) => (
-                          <option key={size} value={size}>
-                            {size}
+                          <option key={size.value} value={size.value}>
+                            {size.label}
                           </option>
                         ))}
                       </select>

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { supabaseAdmin as supabase } from '@/lib/supabase'
 import { Resend } from 'resend'
 import { validateSubscribeInput } from '@/lib/validation'
 
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
       const template = welcomeEmail(name || '')
       try {
         await resend.emails.send({
-          from: 'Neurithm <onboarding@resend.dev>',
+          from: 'Neurithm <hello@neurithm.dev>',
           to: [email],
           subject: template.subject,
           html: template.html,

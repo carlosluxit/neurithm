@@ -51,7 +51,6 @@ export const metadata: Metadata = {
       "From discovery to scaling, Neurithm synchronizes AI transformation to your ambition. Get your free AI readiness score.",
     type: "website",
     siteName: "Neurithm",
-    url: "https://neurithm.dev",
   },
   twitter: {
     card: "summary_large_image",
@@ -69,9 +68,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  alternates: {
-    canonical: "https://neurithm.dev",
   },
 };
 

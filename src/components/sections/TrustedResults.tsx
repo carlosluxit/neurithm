@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 const highlights = [
-  { value: '$5.9M+', label: 'Client savings generated' },
-  { value: '4', label: 'Industries transformed' },
+  { value: '$3.9M+', label: 'Client savings generated' },
+  { value: '8+', label: 'Industries transformed' },
   { value: '75%', label: 'Avg. time-to-value reduction' },
 ]
 
@@ -13,7 +13,7 @@ export default function TrustedResults() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <p className="section-label mb-6">Proven Impact</p>
-          <h2 className="text-6xl sm:text-7xl lg:text-8xl xl:text-[7rem] 2xl:text-[8rem] font-black tracking-tight leading-[0.85] heading-display uppercase mb-6">
+          <h2 className="text-6xl sm:text-7xl lg:text-8xl xl:text-[7rem] 2xl:text-[8rem] heading-display uppercase mb-6">
             Results That Speak
           </h2>
           <p className="text-xl sm:text-2xl text-muted max-w-2xl mx-auto leading-relaxed">
